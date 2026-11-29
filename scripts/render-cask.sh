@@ -37,17 +37,20 @@ done
 # digest_for prints the one digest recorded for an asset name.
 digest_for() {
   local asset=$1
-  local -a hits
-  mapfile -t hits < <(awk -v asset="$asset" '$2 == asset { print $1 }' "$checksums")
-  if [ "${#hits[@]}" -ne 1 ]; then
-    echo "error: checksums.txt records ${#hits[@]} digests for '$asset', want exactly 1" >&2
+  local count digest
+  # awk counts the matches, then prints the one digest. No mapfile, so
+  # macOS's bash 3.2 can run this script.
+  count=$(awk -v asset="$asset" '$2 == asset { n++ } END { print n + 0 }' "$checksums")
+  if [ "$count" -ne 1 ]; then
+    echo "error: checksums.txt records ${count} digests for '$asset', want exactly 1" >&2
     exit 1
   fi
-  if ! [[ ${hits[0]} =~ ^[0-9a-f]{64}$ ]]; then
-    echo "error: digest for '$asset' is not 64 lowercase hex characters: '${hits[0]}'" >&2
+  digest=$(awk -v asset="$asset" '$2 == asset { print $1; exit }' "$checksums")
+  if ! [[ $digest =~ ^[0-9a-f]{64}$ ]]; then
+    echo "error: digest for '$asset' is not 64 lowercase hex characters: '${digest}'" >&2
     exit 1
   fi
-  printf '%s' "${hits[0]}"
+  printf '%s' "$digest"
 }
 
 darwin_arm64=$(digest_for "peasant_${version}_darwin_arm64.tar.gz")
