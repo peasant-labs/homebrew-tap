@@ -3,25 +3,25 @@
 # This file is rendered by .github/workflows/publish-cask.yml from the latest
 # final Peasant release. DO NOT EDIT: change templates/peasant.rb.tmpl instead.
 cask "peasant" do
-  version "0.42.0"
+  version "0.42.1"
 
   on_macos do
     on_arm do
-      sha256 "faab4bcafce19b3610c095dded778514e029f1eeb3effbbd4ce4acdd8a19c821"
+      sha256 "e8f103a764be364ba46a33d45848fdb843ea7ad519077b166b9793acb33583dc"
       url "https://github.com/peasant-labs/peasant/releases/download/v#{version}/peasant_#{version}_darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "2afad0ab0fd84bbfdd590d3df51286e3f92cd89210c294dafc35eb3c01f24a5c"
+      sha256 "b1b475188c66b467d97bfb0f0f63dd371a74a332d16799a76cff3008a6f234d2"
       url "https://github.com/peasant-labs/peasant/releases/download/v#{version}/peasant_#{version}_darwin_amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "d4d1fb5a3a32a5055c262e6c036e2c3cd8feb61fed9270568f6c73e4f8f859d4"
+      sha256 "7b385a06946d195955a5108aba57084340aa277566f0ac3f5fc8af96cd28a222"
       url "https://github.com/peasant-labs/peasant/releases/download/v#{version}/peasant_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "c39f9b3c0ccac87a0ca04217d9199e5594035207153e02b6e56c6c7dcb5ea003"
+      sha256 "9fc0f024dc43b0b897ca38d4f6dab2d8ab94e6b93d3012a34763dd75413ffcb6"
       url "https://github.com/peasant-labs/peasant/releases/download/v#{version}/peasant_#{version}_linux_amd64.tar.gz"
     end
   end
